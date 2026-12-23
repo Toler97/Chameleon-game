@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Хамелям</title>
-<meta name="claude:search" content="Хамелям: браузерная головоломка с блоками на поле 8×8, похожая на Block Blast и Тетрис без падения. Игрок перетаскивает фигурки, собирает ряды и кормит хамелеона блоками его цвета, копит языки и открывает новых хамелеонов. Яркие тропики, деревянная рамка, анимированный персонаж.">
+<meta name="claude:search" content="Хамелям: браузерная головоломка с блоками на поле 8×8, похожая на Block Blast и Тетрис без падения. Игрок перетаскивает фигурки, собирает ряды и кормит хамелеона блоками его цвета, копит языки и открывает новых хамелеонов. Есть задание дня с календарём, гонка на время и режим без проигрыша, блоки-бомбы и радужные блоки. Яркие тропики, анимированный персонаж.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0c3436">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +32,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ic:active{transform:translateY(3px);box-shadow:0 1px 0 #061d1f}
 .ic svg{width:24px;height:24px;fill:none;stroke:var(--cream);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #head{position:absolute;display:flex;align-items:flex-end;pointer-events:none}
-#pet{height:100%;flex:none;aspect-ratio:240/150}
+#pet{transform-origin:50% 100%;height:100%;flex:none;aspect-ratio:240/150}
 .cham{display:block;width:100%;height:100%;overflow:visible}
 .cham *{transition:fill .5s,stroke .5s}
 .cham .a{fill:var(--a)}.cham .d{fill:var(--d)}.cham .l{fill:var(--l)}
@@ -66,8 +66,25 @@ body:has(#cover:not([hidden])) :is(#hud,#head,#cv,#tip){visibility:hidden}
 h1{margin:0;font-size:clamp(52px,15vw,104px);font-weight:900;line-height:.95;color:#fff;-webkit-text-stroke:0;text-shadow:0 5px 0 #0c3436,0 10px 24px #0c343688}
 h2{margin:0;font-size:34px;font-weight:900;line-height:1.05}
 p{margin:0;max-width:34ch}
-#cover p{background:var(--deep);border-radius:16px;padding:10px 18px;font-weight:700}
-#cpet{width:min(88vw,520px,72vh);flex:none;position:relative}
+#dayCard{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;color:#0c3436;border-radius:22px;padding:10px 22px 10px 12px;box-shadow:0 6px 0 #0c343655;max-width:340px}
+#dayCard:active{transform:translateY(4px);box-shadow:0 2px 0 #0c343655}
+#dayCard b{display:block;font-size:19px;font-weight:900}#dayCard i{font-style:normal;font-size:15px}
+#dayPic{width:60px;height:60px;flex:none}#dPic{width:min(190px,30vh)}
+.pic{display:block;width:100%;background:#0a2b2d;border-radius:12%}
+#day{background:#0a2c2e}
+#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:min(340px,100%)}
+#cal span{aspect-ratio:1;display:grid;place-items:center;border-radius:12px;background:#16494a;font-weight:700;font-size:15px;color:#b9d3cd}
+#cal .ok{background:var(--go);color:#3b2500}#cal .now{outline:3px solid #fff}#cal .e{background:none}
+.fly{position:absolute;width:30px;height:26px;animation:drift 19s linear infinite}
+.fly svg{width:100%;overflow:visible}.fly path{transform-origin:15px 13px;animation:flap .32s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.25)}}
+@keyframes drift{0%{transform:translate(-8vw,20vh)}25%{transform:translate(30vw,8vh) rotate(14deg)}50%{transform:translate(58vw,24vh) rotate(-10deg)}75%{transform:translate(84vw,10vh) rotate(12deg)}100%{transform:translate(108vw,22vh)}}
+#pet.hop{animation:hop .5s ease-out}#pet.wow{animation:wow .9s ease-out}#pet.tick{animation:tick .45s}
+@keyframes hop{30%{transform:translateY(-24%) scale(.95,1.08)}65%{transform:none}80%{transform:scale(1.08,.9)}}
+@keyframes wow{20%{transform:translateY(-34%) rotate(-10deg)}40%{transform:none}60%{transform:translateY(-26%) rotate(9deg)}80%{transform:scale(1.1,.88)}}
+@keyframes tick{20%,60%{transform:rotate(-7deg)}40%,80%{transform:rotate(7deg)}}
+#best.hot{color:#ffe14d;font-size:26px;font-weight:900}#best.end{color:#ff5d7e}
+#cpet{width:min(84vw,480px,46vh);flex:none;position:relative}
 #cpet .branch{position:absolute;left:-100vw;right:-100vw;top:95%;height:30px;background:linear-gradient(#a8693c,#6d3f22);border-radius:16px;box-shadow:0 8px 0 #0c343644}
 #cpet svg{position:relative}
 #cover h1+*{margin-bottom:34px}
@@ -88,7 +105,7 @@ p{margin:0;max-width:34ch}
 #zback{position:sticky;bottom:0;z-index:1}
 #grid small{display:block;font-size:14px;font-weight:500}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-@media(max-height:520px) and (orientation:landscape){#wish{display:none}#hud>div{flex:1 0 100%}h1{font-size:44px}#cpet{width:210px}#cover h1+*{margin-bottom:22px}#cover{gap:8px;padding-block:6px}.go{padding:10px 34px;font-size:20px}#opet{width:90px}#final{font-size:44px}#over{gap:6px}}
+@media(max-height:520px) and (orientation:landscape){#wish{display:none}#hud>div{flex:1 0 100%}h1{font-size:44px}#cpet{width:120px}#cover h1+*{margin-bottom:22px}#cover{gap:8px;padding-block:6px}.go{padding:10px 34px;font-size:20px}#opet{width:90px}#final{font-size:44px}#over{gap:6px}}
 </style>
 </head>
 <body>
@@ -100,7 +117,7 @@ p{margin:0;max-width:34ch}
 <path style="fill:var(--h2)" d="M0 560C90 470 200 540 300 520S470 440 590 520 780 590 890 500 1090 480 1200 560V900H0z"/>
 <path style="fill:var(--h3)" d="M0 700C140 620 260 690 400 660S640 610 760 680 1040 640 1200 700V900H0z"/>
 </svg>
-<div id="fr"></div>
+<div id="fr"></div><div id="air" aria-hidden="true"></div>
 
 <div id="hud"><div><span id="score">0</span><span id="best"></span></div>
 <button class="ic" id="bHome" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button>
@@ -114,12 +131,15 @@ p{margin:0;max-width:34ch}
 
 <div class="panel" id="cover"><h1>Хамелям</h1><div id="cpet"></div>
 <button class="go" id="play">Играть</button>
-<p>Собирай ряды и корми хамелеона его цветом</p>
-<div class="row"><button class="alt" id="again0" hidden>Начать заново</button><button class="alt" id="zoo0">Мои хамелеоны</button></div></div>
+<button id="dayCard"><span id="dayPic"></span><span><b>Задание дня</b><i id="dayGoal"></i></span></button>
+<div class="row"><button class="alt" data-mode="race">Гонка</button><button class="alt" data-mode="calm">Без проигрыша</button><button class="alt" id="zoo0">Хамелеоны</button><button class="alt" id="again0" hidden>Начать заново</button><button class="alt" id="shk"></button></div></div>
+
+<div class="panel" id="day" hidden><h2 id="dDate"></h2><div id="dPic"></div><p id="dGoal"></p><button class="go" id="dPlay"></button>
+<div id="cal"></div><p id="dNext"></p><button class="alt" id="dBack">Назад</button></div>
 
 <div class="panel" id="over" hidden><div id="opet"></div><h2 id="ohead"></h2><div id="final"></div><p id="omsg"></p>
 <div class="bar"><i id="obar"></i></div><p id="onext"></p><button class="go" id="again">Ещё раз</button>
-<div class="row"><button class="alt" id="zoo1">Мои хамелеоны</button></div></div>
+<div class="row"><button class="alt" id="menu1">Меню</button><button class="alt" id="zoo1">Хамелеоны</button></div></div>
 
 <div class="panel" id="zoo" hidden><h2>Мои хамелеоны</h2><p id="zinfo"></p><div id="grid"></div><button class="go" id="zback">Назад</button></div>
 
@@ -128,7 +148,9 @@ p{margin:0;max-width:34ch}
 const $=id=>document.getElementById(id),N=8,rnd=n=>Math.random()*n|0,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- Настройки баланса ---------- */
-const BELLY=12, MAXCH=3, DRY=3, SKY=[0,600,1800,4000];
+/* каждый следующий язык в партии дороже: первый за BELLY блоков, дальше +BELLY_UP */
+const BELLY=18, BELLY_UP=24, BIG=5, GIFT=.15, MAXCH=3, DRY=3, SKY=[0,800,2500,6000], FEVER=5, RACE=90, BOMB_AT=8, RAIN_AT=18;
+const WORLD=['Рассвет','Ясный день','Закат','Ночь'];
 
 /* ---------- Цвета и рисунки на блоках ---------- */
 const star=[...Array(10)].map((_,i)=>{const r=i%2?17:36,a=i*Math.PI/5-Math.PI/2;return(i?'L':'M')+(50+r*Math.cos(a)).toFixed(1)+' '+(52+r*Math.sin(a)).toFixed(1)}).join('')+'Z';
@@ -139,7 +161,10 @@ const COL=[
  {a:'#4cc64a',d:'#1f8a3c',l:'#a9ec8b',m:'M24 78C14 42 38 20 80 20C84 62 60 86 30 74Z'},
  {a:'#2f9fff',d:'#1560c4',l:'#94d4ff',m:'M50 15C64 37 75 50 75 62A25 25 0 0 1 25 62C25 50 36 37 50 15Z'},
  {a:'#c25af0',d:'#7f2bb5',l:'#e7aeff',m:flower},
- {a:'#7f9694',d:'#516867',l:'#a9bcb9',m:''}];
+ {a:'#7f9694',d:'#516867',l:'#a9bcb9',m:''},
+ {a:'#ffd84a',d:'#ff5d86',l:'#fff',m:star}];
+/* номер картинки блока: 0–4 цвет, 5 серый, 6 радужный, 10–14 бомба цвета 0–4 */
+const vis=(k,x)=>x===1?10+k:x===2?6:k,base=k=>COL[k>=10?k-10:k];
 
 /* ---------- Фигуры: рисунок, вес ---------- */
 const SH=[];
@@ -157,7 +182,39 @@ const SKINS=[['Лео',0,'',''],
 ['Диджей',240,'<path d="M60 74C96 56 130 58 176 74V84C130 68 96 68 60 86Z" fill="#fff" opacity=".55"/>','<path d="M150 62C138 10 190-6 206 30" fill="none" stroke="#22303c" stroke-width="8" stroke-linecap="round"/><rect x="140" y="50" width="22" height="34" rx="11" fill="#ff5d86"/><rect x="146" y="56" width="10" height="22" rx="5" fill="#ffc1d0"/>'],
 ['Чародей',380,'<g fill="#fff" opacity=".85"><path d="M96 58l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM128 74l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g>','<path d="M140 30L160-42C178-30 194-2 206 20C186 34 160 38 140 30Z" fill="#3a3fb0"/><path d="M130 32C150 44 200 38 216 20C214 12 208 12 204 14C184 26 160 30 142 24C134 24 130 28 130 32Z" fill="#2a2d85"/><path d="M168-6l3 7 7 2-6 4 1 8-6-4-7 3 2-8-5-5 8-1z" fill="#ffd84a"/>'],
 ['Космонавт',560,'<path d="M60 40H176V120H60z" fill="#fff" opacity=".82"/><path d="M98 62h38v24H98z" fill="#ff7a3c"/><circle cx="108" cy="74" r="5" fill="#fff"/><path d="M118 70h12v8h-12z" fill="#2f9fff"/>','<circle cx="184" cy="60" r="55" fill="#d8f3ff" opacity=".3"/><circle cx="184" cy="60" r="55" fill="none" stroke="#fff" stroke-width="6"/><path d="M148 38C154 26 164 20 172 18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>'],
-['Король',800,'<path d="M58 60C100 30 150 30 172 60L166 118H60z" fill="#c62345"/><path d="M58 106H172V120H58z" fill="#fff"/>','<path d="M146 26L142-14L160 4L174-22L188 2L206-14L202 22C186 34 162 36 146 26Z" fill="#ffd12e"/><path d="M146 26C162 36 186 34 202 22L203 12C186 24 162 26 145 16Z" fill="#e59a00"/><circle cx="174" cy="20" r="5" fill="#f2405a"/>']];
+['Король',800,'<path d="M58 60C100 30 150 30 172 60L166 118H60z" fill="#c62345"/><path d="M58 106H172V120H58z" fill="#fff"/>','<path d="M146 26L142-14L160 4L174-22L188 2L206-14L202 22C186 34 162 36 146 26Z" fill="#ffd12e"/><path d="M146 26C162 36 186 34 202 22L203 12C186 24 162 26 145 16Z" fill="#e59a00"/><circle cx="174" cy="20" r="5" fill="#f2405a"/>'],
+/* за дни с выполненным заданием */
+['Пчёлка',3,'<path d="M86 30h15v90H86zM116 30h15v90h-15z" fill="#2b2320" opacity=".85"/>','<path d="M158 22C152 4 144-4 136-6M178 18C178 2 184-8 192-12" fill="none" stroke="#2b2320" stroke-width="4" stroke-linecap="round"/><circle cx="135" cy="-7" r="6" fill="#ffd12e"/><circle cx="193" cy="-13" r="6" fill="#ffd12e"/><path d="M104 40C70 26 62-6 84-10C104-12 112 16 110 40Z" fill="#e6f8ff" opacity=".85"/><path d="M112 40C104 10 116-12 132-6C146 0 134 28 118 42Z" fill="#fff" opacity=".85"/>',1],
+['Ниндзя',7,'<path d="M58 78H180V96H58z" fill="#d6263f"/>','<path d="M141 46C160 36 198 32 219 48L222 60C200 42 160 46 139 60Z" fill="#d6263f"/><path d="M143 50C126 42 112 48 104 38C114 60 124 60 142 58ZM141 56C130 60 122 70 110 68C122 80 134 74 142 62Z" fill="#b01730"/>',1],
+['Дракоша',14,'<path class="l" opacity=".8" d="M56 92C90 104 140 104 182 88V126H56z"/>','<path d="M156 18L148-12L170 8ZM184 18L192-10L202 22Z" fill="#fff4d8"/><path class="d" d="M112 46C88 34 74 2 84-20C96-10 104-14 112-24C116-10 126-8 136-12C138 12 130 34 118 48Z"/><path class="l" d="M112 42C96 28 88 6 90-8C104 4 112 24 114 42Z" opacity=".7"/>',1],
+['Единорог',30,'<g fill="none" stroke-width="8" opacity=".9"><path stroke="#ff5d86" d="M66 116C66 60 110 46 150 50"/><path stroke="#ffd12e" d="M76 118C76 70 114 56 154 60"/><path stroke="#4cc64a" d="M86 120C86 80 118 66 158 70"/><path stroke="#2f9fff" d="M96 122C96 90 122 76 162 80"/></g>','<path d="M176 20L196-32L202 24Z" fill="#ffe28a"/><path d="M181 6l18-7M186-8l12-5M179 15l23-4" stroke="#e59a00" stroke-width="3"/><path d="M172 18C150-8 122 6 128 34C134 26 140 30 138 44C146 36 160 26 172 18Z" fill="#ff86c0"/>',1]];
+const nDays=()=>Object.keys(P.days).length,has=i=>(SKINS[i][4]?nDays():P.eaten)>=SKINS[i][1],nextOf=d=>SKINS.find((s,i)=>!!s[4]===d&&!has(i));
+
+/* ---------- Задание дня: картинка и цель зависят только от даты ---------- */
+const PICS=[
+'........,.00.00..,0000000.,0000000.,.00000..,..000...,...0....,........',
+'.......1,..333.11,.3133311,3333331.,.3333311,..333.11,.......1,........',
+'..000...,.01010..,0000010.,0100000.,..111...,..111...,..111...,........',
+'..4.4...,.44444..,..414...,.44444..,..4.4...,...2....,.2.2.2..,..222...',
+'..1111..,.1.11.1.,.111111.,.1.11.1.,.11..11.,..1111..,........,........',
+'...0....,..000...,.00000..,0000000.,.13131..,.11111..,.11211..,........',
+'1.....1.,11...11.,1111111.,1311131.,1110111.,.11111..,........,........',
+'...1....,...11...,...111..,...1111.,...4....,0000000.,.00000..,........',
+'...2....,..222...,.22222..,..222...,.22222..,2222222.,...0....,........',
+'...1....,...1....,1111111.,.11111..,..111...,.11.11..,.1...1..,........',
+'1..1..1.,1.111.1.,1111111.,1014101.,1111111.,........,........,........',
+'..44....,.4444...,.44444..,4444444.,.11111..,..111...,...1....,........',
+'44...44.,444.444.,.44044..,...0....,.33033..,333.333.,33...33.,........'].map(p=>[...p.replaceAll(',','')].map(v=>v==='.'?-1:+v));
+const key=(d=new Date)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+/* генератор случайных чисел: в задании дня он идёт от даты, в остальных режимах обычный */
+const mix=a=>{a=Math.imul(a^a>>>15,a|1);a^=a+Math.imul(a^a>>>7,a|61);return((a^a>>>14)>>>0)/4294967296};
+let seeded=null;const R=()=>seeded?mix(seeded.seed=(seeded.seed+0x6D2B79F5)|0):Math.random();
+const GOAL={bugs:['Спаси светлячков','Светлячки'],food:['Накорми хамелеона','Съедено'],lines:['Собери ряды','Ряды']};
+const daily=k=>{const[y,m,d]=k.split('-').map(Number),n=Math.round(Date.UTC(y,m-1,d)/864e5),o={seed:n*7919|0},was=seeded;seeded=o;
+  const b=PICS[n%PICS.length].slice(),t=['bugs','food','lines'][n%3],full=b.map((v,q)=>v>=0?q:-1).filter(q=>q>=0),bugs=[];
+  let need={bugs:9,food:32,lines:15}[t]+(R()*3|0);if(t==='bugs')while(bugs.length<need){const q=full.splice(R()*full.length|0,1)[0];bugs.push({q})}
+  seeded=was;return{k,b,bugs,seed:o.seed,goal:{t,n:need,have:0}}};
+const pic=d=>`<svg class="pic" viewBox="-4 -4 88 88" aria-hidden="true">${d.b.map((v,q)=>`<rect x="${q%8*10+.5}" y="${(q>>3)*10+.5}" width="9" height="9" rx="2.200" fill="${v<0?'#134344':COL[v].a}"/>`).join('')}${d.bugs.map(({q})=>`<circle cx="${q%8*10+5}" cy="${(q>>3)*10+5}" r="2.600" fill="#fff7b0"/>`).join('')}</svg>`;
 let uid=0;
 const vars=k=>`--a:${COL[k].a};--d:${COL[k].d};--l:${COL[k].l}`;
 const BODY='M58 104C54 62 92 30 134 36C164 40 178 62 178 84C178 108 140 120 104 118C80 117 60 116 58 104Z';
@@ -182,8 +239,9 @@ const cham=(skin,k)=>{const i=++uid,s=SKINS[skin];return`<svg class="cham" viewB
 const KS='hamelyam.run',KP='hamelyam.me';
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let P={best:0,eaten:0,skin:0,mute:false,games:0,tips:{}},S=null;
-const save=()=>{store(KS,S);store(KP,P)};
+let P={best:0,eaten:0,skin:0,mute:false,games:0,tips:{},days:{},race:0,still:false},S=null;
+const slot=m=>m==='classic'?KS:KS+'.'+m;
+const save=()=>{if(S.mode!=='race')store(slot(S.mode),S);store(KP,P)};
 
 /* ---------- Правила (чистые функции) ---------- */
 const fits=(b,s,x,y)=>x>=0&&y>=0&&x+s.w<=N&&y+s.h<=N&&s.cells.every(([i,j])=>b[(y+j)*N+x+i]<0);
@@ -192,27 +250,29 @@ const put=(b,s,x,y,c)=>{const n=b.slice();s.cells.forEach(([i,j])=>n[(y+j)*N+x+i
 const lines=b=>{const L=[];for(let i=0;i<N;i++){const r=[],c=[];for(let j=0;j<N;j++){r.push(i*N+j);c.push(j*N+i)}if(r.every(q=>b[q]>=0))L.push(r);if(c.every(q=>b[q]>=0))L.push(c)}return L};
 const wipe=(b,L)=>{const n=b.slice();L.flat().forEach(q=>n[q]=-1);return n};
 const spot=(b,s)=>{let best=null;for(let y=0;y<=N-s.h;y++)for(let x=0;x<=N-s.w;x++){if(!fits(b,s,x,y))continue;
-  const L=lines(put(b,s,x,y,0));let v=L.length*20+Math.random();
+  const L=lines(put(b,s,x,y,0));let v=L.length*20+R();
   s.cells.forEach(([i,j])=>[[1,0],[-1,0],[0,1],[0,-1]].forEach(([p,q])=>{const X=x+i+p,Y=y+j+q;if(X<0||Y<0||X>=N||Y>=N||b[Y*N+X]>=0)v++}));
   if(!best||v>best.v)best={v,x,y,L}}return best};
 /* Раздача: каждая тройка собирается так, что её точно можно поставить целиком в каком-то порядке */
 const deal=(b,score,wish)=>{const out=[];let sim=b;
-  for(let n=0;n<3;n++){const full=sim.filter(v=>v>=0).length/64,hard=Math.min(1,score/3000);
+  for(let n=0;n<3;n++){const full=sim.filter(v=>v>=0).length/64,hard=Math.min(1,score/2500);
     const c=SH.map((s,i)=>{const p=spot(sim,s);if(!p)return null;const big=s.cells.length;
-      let w=s.p*(big>=5?1+hard*.9:big<=2?1-hard*.6:1);if(p.L.length)w*=1+full*(4-hard*2.500);return{i,p,w}}).filter(Boolean);
-    let r=Math.random()*c.reduce((a,q)=>a+q.w,0);const q=c.find(q=>(r-=q.w)<=0)||c[c.length-1];
-    out.push({s:q.i,c:n===0&&Math.random()<.6?wish:rnd(5)});
+      let w=s.p*(big>=5?1+hard*BIG:big<=2?1-hard*.7:1);if(p.L.length)w*=1+full*(3-hard*2.800);return{i,p,w}}).filter(Boolean);
+    let r=R()*c.reduce((a,q)=>a+q.w,0);const q=c.find(q=>(r-=q.w)<=0)||c[c.length-1];
+    out.push({s:q.i,c:n===0&&R()<.6?wish:R()*5|0});
     sim=put(sim,SH[q.i],q.p.x,q.p.y,0);sim=wipe(sim,lines(sim))}
-  return out.sort(()=>Math.random()-.5)};
+  const o=[];while(out.length)o.push(out.splice(R()*out.length|0,1)[0]);return o};
 const stuck=()=>S.tray.every(t=>!t||!any(S.b,SH[t.s]));
 
-const fresh=()=>{const b=Array(64).fill(-1);S={b,tray:[],score:0,combo:0,dry:0,wish:rnd(5),belly:0,ch:0,over:false,moves:0,rec:P.best};
-  if(!P.games){/* первая партия: первый же ход собирает ряд */
+const fresh=(mode='classic')=>{const b=Array(64).fill(-1);S={mode,b,sp:Array(64).fill(0),bugs:[],tray:[],score:0,combo:0,dry:0,fever:0,wish:rnd(5),belly:0,ch:0,over:false,moves:0,rec:mode==='race'?P.race:mode==='classic'?P.best:0};
+  if(mode==='race')S.left=RACE*1e3;
+  if(mode==='day'){const d=daily(key());Object.assign(S,{b:d.b,bugs:d.bugs,seed:d.seed,goal:d.goal,day:d.k,wish:Math.max(...d.b)});seeded=S;S.tray=deal(S.b,0,S.wish);seeded=null}
+  else if(mode==='classic'&&!P.games){/* первая партия: первый же ход собирает ряд */
     S.wish=0;[0,0,3,-1,-1,-1,1,1].forEach((c,i)=>b[4*N+i]=c);[2,2,3,-1,-1,-1,-1,1].forEach((c,i)=>b[5*N+i]=c);
     const f=(w,h,n)=>SH.findIndex(s=>s.w===w&&s.h===h&&s.cells.length===n);
     S.tray=[{s:f(2,2,4),c:3},{s:f(3,1,3),c:0},{s:f(2,2,3),c:2}]}
   else S.tray=deal(b,0,S.wish);
-  P.games++;save()};
+  if(mode==='classic')P.games++;save()};
 
 /* ---------- Звук ---------- */
 let ac;
@@ -220,7 +280,7 @@ const tone=(f,t=0,d=.12,type='triangle',v=.16,to)=>{if(P.mute||!ac)return;const 
   o.type=type;o.frequency.setValueAtTime(f,a);if(to)o.frequency.exponentialRampToValueAtTime(to,a+d);
   g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(v,a+.008);g.gain.exponentialRampToValueAtTime(.0008,a+d);o.connect(g).connect(ac.destination);o.start(a);o.stop(a+d+.02)};
 const PENT=[0,2,4,7,9,12,14,16,19,21,24],note=i=>392*2**(PENT[Math.min(i,10)]/12);
-const sfx={pick:()=>tone(520,0,.06,'sine',.1,700),put:()=>{tone(190,0,.1,'sine',.3,90);tone(900,0,.03,'triangle',.05)},no:()=>tone(200,0,.14,'sine',.12,130),
+const sfx={hint:()=>tone(1180,0,.07,'sine',.07,1500),boom:()=>{tone(150,0,.32,'sawtooth',.16,38);tone(90,0,.4,'sine',.3,34)},bug:()=>[0,1,2].forEach(i=>tone(1300+i*330,i*.05,.12,'sine',.09)),tick:()=>tone(880,0,.05,'square',.035),giggle:()=>[0,1,2,3].forEach(i=>tone(560+(i%2)*190,i*.07,.07,'sine',.12,820)),fever:()=>[0,1,2,3,4,5,6,7].forEach(i=>tone(note(i),i*.045,.3,'triangle',.13)),pick:()=>tone(520,0,.06,'sine',.1,700),put:()=>{tone(190,0,.1,'sine',.3,90);tone(900,0,.03,'triangle',.05)},no:()=>tone(200,0,.14,'sine',.12,130),
   line:(n,k)=>{for(let i=0;i<3+n;i++)tone(note(i+Math.min(k,5)),i*.055,.26,'triangle',.15)},
   lick:()=>{tone(260,0,.13,'sawtooth',.05,1100);tone(900,.2,.12,'sine',.12,300)},gulp:()=>{tone(300,0,.09,'sine',.22,140);tone(420,.1,.09,'sine',.16,220)},
   win:()=>[0,2,4,5,7,10].forEach((n,i)=>tone(note(n),i*.09,.4,'triangle',.16)),over:()=>[7,4,2,0].forEach((n,i)=>tone(note(n)/2,i*.17,.4,'triangle',.15))};
@@ -238,12 +298,16 @@ const sprite=k=>{const o=document.createElement('canvas'),z=o.width=o.height=Mat
     if(k===2){q.beginPath();q.moveTo(30,72);q.quadraticCurveTo(48,48,68,32);q.strokeStyle=C.d;q.lineWidth=5;q.lineCap='round';q.stroke()}
     q.restore()}
   q.globalAlpha=.6;R(16,9,46,9,4.500,'#fff');q.globalAlpha=1;return o};
+const special=(k)=>{const o=document.createElement('canvas'),z=o.width=o.height=Math.ceil(c*D),q=o.getContext('2d');
+  if(k===6){q.scale(z/100,z/100);q.beginPath();q.roundRect(3,3,94,94,22);q.fillStyle='#8f8aa8';q.fill();q.beginPath();q.roundRect(3,3,94,84,22);const h=q.createConicGradient(.4,50,45);['#ff5d86','#ffbe1a','#7ddc5a','#3fb4ff','#c25af0','#ff5d86'].forEach((v,i)=>h.addColorStop(i/5,v));q.fillStyle=h;q.fill();q.translate(9,5);q.scale(.82,.78);q.fillStyle='#fff';q.fill(new Path2D(star))}
+  else{q.drawImage(spr[k-10],0,0);q.scale(z/100,z/100);q.beginPath();q.arc(48,51,28,0,7);q.fillStyle='#1d2433';q.fill();q.beginPath();q.arc(38,41,8,0,7);q.fillStyle='#8c97b3';q.fill();q.beginPath();q.moveTo(66,31);q.quadraticCurveTo(74,16,84,22);q.lineWidth=6;q.lineCap='round';q.strokeStyle='#f3e3c0';q.stroke();q.beginPath();q.arc(85,22,8,0,7);q.fillStyle='#ffd84a';q.fill();q.beginPath();q.arc(85,22,4,0,7);q.fillStyle='#ff5d2e';q.fill()}
+  return o};
 const layout=()=>{W=document.documentElement.clientWidth;H=document.documentElement.clientHeight;D=Math.min(devicePixelRatio||1,3);
   land=H<520&&W>H*1.300;let top,head,lx,lw;
   if(land){/* телефон на боку: хамелеон слева, фигуры справа */c=Math.max(22,Math.floor(Math.min((H-40)/8,(W-70)/17.200)));bx=Math.round((W-c*8)/2);by=Math.round((H-c*8)/2)-3;ty=by;lw=Math.min(270,bx-34);lx=bx-lw-20;top=by-4;head=Math.min(c*2.600,(lw-78)/1.600)}
   else{c=Math.max(22,Math.floor(Math.min((Math.min(W,620)-34)/8,(H-96)/13.700)));head=c*2.600;const spare=Math.max(0,H-96-c*13.700),gap=Math.min(spare/4,34);
   top=Math.max(8,(spare-gap*3)/2.600);bx=Math.round((W-c*8)/2);by=Math.round(top+58+gap+head);ty=by+c*8+18+gap;lx=bx-4;lw=c*8+8}
-  cv.width=W*D;cv.height=H*D;spr=COL.map((_,k)=>sprite(k));
+  cv.width=W*D;cv.height=H*D;spr=COL.map((_,k)=>k===6?special(6):sprite(k));for(let k=0;k<5;k++)spr[10+k]=special(10+k);
   Object.assign($('hud').style,{left:lx+'px',width:lw+'px',top:top+'px',flexWrap:land?'wrap':''});
   Object.assign($('head').style,{left:lx+'px',width:lw+'px',top:(land?by+c*8-head:by-head-5)+'px',height:head+'px'});
   $('tip').style.top=(land?H-54:Math.min(ty+c*3+8,H-66))+'px';$('head').querySelectorAll('#lick').forEach(e=>e.style.scale=land?1:Math.min(1,c/40));kick()};
@@ -251,25 +315,36 @@ const layout=()=>{W=document.documentElement.clientWidth;H=document.documentElem
 /* ---------- Рисование ---------- */
 const cell=(k,x,y,s=1,a=1,sz=c)=>{g.globalAlpha=a;const z=sz*s;g.drawImage(spr[k],x+(sz-z)/2,y+(sz-z)/2,z,z);g.globalAlpha=1};
 const slotX=i=>land?bx+c*8+18+c*2:bx+c*8/3*(i+.5),slotY=i=>land?by+c*8/3*(i+.5):ty+c*1.500;
-const piece=(t,x,y,z,a=1)=>SH[t.s].cells.forEach(([i,j])=>cell(t.c,x+i*z,y+j*z,1,a,z));
+const piece=(t,x,y,z,a=1)=>SH[t.s].cells.forEach(([i,j],n)=>cell(n===t.xn?vis(t.c,t.x):t.c,x+i*z,y+j*z,1,a,z));
 const mouth=()=>{const r=$('pet').getBoundingClientRect();return{x:r.left+r.width*.93,y:r.top+r.height*.52}};
 const ease=t=>1-(1-t)**3,back=t=>1+2.700*(t-1)**3+1.700*(t-1)**2;
+/* светлячок: крылья, тельце, глазки */
+const bug=(x,y,z,now,al=1)=>{const f=Math.sin(now/45+x)*.5+.7;g.save();g.translate(x,y+Math.sin(now/260+x)*z*.06);g.globalAlpha=al*.35;g.fillStyle='#fff7a0';g.beginPath();g.arc(0,0,z*.56,0,7);g.fill();g.globalAlpha=al;g.fillStyle='#e9fbff';for(const d of[-1,1]){g.beginPath();g.ellipse(d*z*.27,-z*.13,z*.25*f,z*.16,d*-.5,0,7);g.fill()}
+  g.fillStyle='#5a3512';g.beginPath();g.ellipse(0,-z*.13,z*.17,z*.16,0,0,7);g.fill();g.fillStyle='#ffe93b';g.beginPath();g.ellipse(0,z*.12,z*.2,z*.24,0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(-z*.07,-z*.15,z*.06,0,7);g.arc(z*.07,-z*.15,z*.06,0,7);g.fill();g.fillStyle='#14202b';g.beginPath();g.arc(-z*.06,-z*.14,z*.03,0,7);g.arc(z*.08,-z*.14,z*.03,0,7);g.fill();g.restore()};
+let punch=0,bugT=0;
 const draw=now=>{raf=0;g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
-  g.save();if(shake>.3){g.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.86}
+  g.save();{const on=shake>.3,X=on?Math.sin(now/19)*shake*.6:0,Y=on?Math.cos(now/14)*shake*.6:0;for(const e of[$('bg'),$('head'),$('fr')])e.style.translate=on?`${X*.6}px ${Y*.6}px`:'';
+    if(on){g.translate(X,Y);shake*=.88}if(punch>.002){const mx=bx+c*4,my=by+c*4;g.translate(mx,my);g.scale(1+punch,1+punch);g.translate(-mx,-my);punch*=.86}}
   /* деревянная рамка */
   const F=10;rr(bx-F,by-F+7,c*8+F*2,c*8+F*2,20);g.fillStyle='#00000040';g.fill();
   let gr=g.createLinearGradient(0,by-F,0,by+c*8+F);gr.addColorStop(0,'#b97645');gr.addColorStop(.05,'#94592f');gr.addColorStop(1,'#64391e');rr(bx-F,by-F,c*8+F*2,c*8+F*2,20);g.fillStyle=gr;g.fill();
+  if(S.fever){const h=g.createConicGradient(now/500,bx+c*4,by+c*4);['#ff5d86','#ffd84a','#6be06b','#3fb4ff','#c25af0','#ff5d86'].forEach((v,i)=>h.addColorStop(i/5,v));rr(bx-F,by-F,c*8+F*2,c*8+F*2,20);g.fillStyle=h;g.fill();kick()}
   rr(bx-3,by-3,c*8+6,c*8+6,13);g.fillStyle='#0a2b2d';g.fill();
   g.fillStyle='#134344';for(let q=0;q<64;q++){rr(bx+q%N*c+1.500,by+(q/N|0)*c+1.500,c-3,c-3,c*.2);g.fill()}
+  for(const q of almost){const x=bx+q%N*c,y=by+(q/N|0)*c;rr(x+3,y+3,c-6,c-6,c*.18);g.strokeStyle='#ffe28a';g.globalAlpha=drag?.55+.4*Math.sin(now/120):.5;g.lineWidth=2.500;g.stroke();g.globalAlpha=1}
   /* подсказка места */
   let glow=null,gc=0;
   if(drag?.at){const{x,y}=drag.at,s=SH[drag.t.s],nb=put(S.b,s,x,y,drag.t.c);glow=new Set(lines(nb).flat());gc=drag.t.c;
-    s.cells.forEach(([i,j])=>cell(drag.t.c,bx+(x+i)*c,by+(y+j)*c,1,.45))}
-  for(let q=0;q<64;q++){const k=S.b[q];if(k<0)continue;const x=bx+q%N*c,y=by+(q/N|0)*c;let s=1;const t=(now-born[q])/220;if(t<1){s=.6+.4*back(Math.max(0,t));kick()}
-    if(greyAt){const gt=now-greyAt-(q/N|0)*70;cell(gt>0?5:k,x,y,gt>0&&gt<160?.85:1);continue}
-    if(aim)cell(k,x,y,aim.c===k?.94+.04*Math.sin(now/90):1,aim.c==null||aim.c===k?1:.3);
-    else if(glow?.has(q)){cell(gc,x,y,1.03);g.globalAlpha=.28+.16*Math.sin(now/110);g.fillStyle='#fff';rr(x+1,y+1,c-2,c-2,c*.2);g.fill();g.globalAlpha=1}
-    else cell(k,x,y,s)}
+    s.cells.forEach(([i,j],n)=>cell(n===drag.t.xn?vis(drag.t.c,drag.t.x):drag.t.c,bx+(x+i)*c,by+(y+j)*c,1,.45))}
+  for(let q=0;q<64;q++){const k=S.b[q];if(k<0)continue;const v=vis(k,S.sp[q]),x=bx+q%N*c,y=by+(q/N|0)*c;let s=1;const t=(now-born[q])/220;if(t<1){s=.6+.4*back(Math.max(0,t));kick()}
+    if(greyAt){const gt=now-greyAt-(q/N|0)*70;cell(gt>0?5:v,x,y,gt>0&&gt<160?.85:1);continue}
+    if(aim)cell(v,x,y,aim.c===k?.94+.04*Math.sin(now/90):1,aim.c==null||aim.c===k?1:.3);
+    else if(glow?.has(q)){cell(S.sp[q]?v:gc,x,y,1.03);g.globalAlpha=.28+.16*Math.sin(now/110);g.fillStyle='#fff';rr(x+1,y+1,c-2,c-2,c*.2);g.fill();g.globalAlpha=1}
+    else cell(v,x,y,s)}
+  if(!greyAt)S.bugs.forEach(({q,n})=>bug(bx+(q%N+.5)*c,by+((q/N|0)+.5)*c,c*1.050,now,n===1?.55+.45*Math.sin(now/90):1));
+  if(S.bugs.length&&!bugT&&$('cover').hidden&&!document.hidden)bugT=setTimeout(()=>{bugT=0;kick()},55);
+  /* счётчик комбо на рамке: точки показывают, сколько ходов осталось до сброса */
+  if(S.combo>1&&!S.over){const h=c*.66,w=c*3.900,x=bx+c*4-w/2,y=by+c*8-h*.32;rr(x,y,w,h,h/2);g.fillStyle=S.fever?'#ff3d6e':'#ffc62e';g.fill();g.fillStyle=S.fever?'#fff':'#3b2500';g.font=`900 ${h*.62}px Rubik,sans-serif`;g.textAlign='left';g.textBaseline='middle';g.fillText('Комбо ×'+S.combo,x+h*.45,y+h*.54,w-h*2.200);for(let i=0;i<DRY;i++){g.globalAlpha=i<DRY-S.dry?1:.25;g.beginPath();g.arc(x+w-h*.45-i*h*.42,y+h/2,h*.14,0,7);g.fill()}g.globalAlpha=1}
   if(aim){g.strokeStyle='#fff';g.lineWidth=4;rr(bx-3,by-3,c*8+6,c*8+6,13);g.stroke()}
   /* лоток */
   S.tray.forEach((t,i)=>{if(!t||drag?.i===i)return;const s=SH[t.s],z=c*.54,ok=any(S.b,s);let y=slotY(i)-s.h*z/2;const e=(now-(t.t0||0)-i*70)/300;let a=1;if(e<1){a=Math.max(0,e);y+=(1-ease(Math.max(0,e)))*40;kick()}
@@ -281,7 +356,11 @@ const draw=now=>{raf=0;g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
   /* эффекты */
   fx=fx.filter(f=>{const t=(now-f.t0)/f.d;if(t<0)return true;if(t>=1){f.end?.();return false}
     if(f.k==='die')cell(f.c,f.x,f.y,t<.25?1+t*.7:1.170*(1-(t-.25)/.75),1);
-    else if(f.k==='p'){const s=t*f.d/1000;g.globalAlpha=1-t*t;g.fillStyle=COL[f.c][f.sh];g.save();g.translate(f.x+f.vx*s,f.y+f.vy*s+700*s*s);g.rotate(f.r+t*5);g.beginPath();g.roundRect(-f.z/2,-f.z/2,f.z,f.z,f.z*.3);g.fill();g.restore();g.globalAlpha=1}
+    else if(f.k==='p'){const s=t*f.d/1000;g.globalAlpha=1-t*t;g.fillStyle=f.co||base(f.c)[f.sh];g.save();g.translate(f.x+f.vx*s,f.y+f.vy*s+(f.g||700)*s*s);g.rotate(f.r+t*5);g.beginPath();g.roundRect(-f.z/2,-f.z/2,f.z,f.z,f.z*.3);g.fill();g.restore();g.globalAlpha=1}
+    else if(f.k==='beam'){const e=ease(t),n=c*8*e;g.globalAlpha=1-t;g.fillStyle='#fff';if(f.v){const y0=by+f.o*c,a=Math.max(by,y0-n);rr(bx+f.i*c+c*.5-c*.42*(1-t),a,c*.84*(1-t),Math.min(by+c*8,y0+n)-a,c*.3)}else{const x0=bx+f.o*c,a=Math.max(bx,x0-n);rr(a,by+f.i*c+c*.5-c*.42*(1-t),Math.min(bx+c*8,x0+n)-a,c*.84*(1-t),c*.3)}g.fill();g.globalAlpha=1}
+    else if(f.k==='ring'){g.globalAlpha=1-t;g.beginPath();g.arc(f.x,f.y,f.z*ease(t),0,7);g.lineWidth=c*.3*(1-t)+1;g.strokeStyle=f.co;g.stroke();g.globalAlpha=1}
+    else if(f.k==='coin'){const e=t*t,x=f.x+(f.tx-f.x)*e+Math.sin(t*3.140)*f.w,y=f.y+(f.ty-f.y)*e;g.save();g.translate(x,y);g.rotate(t*7);g.scale(c*.0075,c*.0075);g.translate(-50,-52);g.fillStyle='#ffd84a';g.strokeStyle='#b87400';g.lineWidth=7;const p=STAR;g.stroke(p);g.fill(p);g.restore()}
+    else if(f.k==='bug'){const m=mouth(),e=t*t;bug(f.x+(m.x-f.x)*e+Math.sin(t*9)*c*.5*(1-t),f.y+(m.y-f.y)*e-Math.sin(t*3.140)*c*1.500,c*(1.300-.6*t),now)}
     else if(f.k==='fly'){const m=mouth(),e=t<.3?0:((t-.3)/.7)**2;cell(f.c,f.x+(m.x-c/2-f.x)*e,f.y+(m.y-c/2-f.y)*e-Math.sin(e*3.140)*c*.7,1-.62*e)}
     else if(f.k==='tongue'){const m=mouth(),e=t<.3?ease(t/.3):t<.42?1:1-((t-.42)/.58)**2,x=m.x+(f.x-m.x)*e,y=m.y+(f.y-m.y)*e;g.lineCap='round';
       for(const[w,co]of[[.34,'#c92e5c'],[.22,'#ff6c92']]){g.beginPath();g.moveTo(m.x,m.y);g.quadraticCurveTo((m.x+x)/2+c*1.200*e,(m.y+y)/2-c*.8*e,x,y);g.strokeStyle=co;g.lineWidth=c*w;g.stroke()}
@@ -290,15 +369,16 @@ const draw=now=>{raf=0;g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
       g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=f.z*.24;g.strokeStyle='#0c3436';g.strokeText(f.s,0,0);g.fillStyle=f.co||'#fff';g.fillText(f.s,0,0);g.restore()}
     return true});
   g.restore();
-  if(shown!==S.score){shown+=Math.max(1,Math.ceil((S.score-shown)/7));if(shown>S.score)shown=S.score;$('score').textContent=shown;kick()}
-  if(fx.length||shake>.3||drag||aim||greyAt&&now-greyAt<900||now<awake)req()};
+  if(S.mode==='day')shown=S.score;else if(shown!==S.score){shown+=Math.max(1,Math.ceil((S.score-shown)/7));if(shown>S.score)shown=S.score;$('score').textContent=shown;kick()}
+  if(fx.length||shake>.3||punch>.002||drag||aim||greyAt&&now-greyAt<900||now<awake)req()};
 const req=()=>{raf||=requestAnimationFrame(draw)};
 const kick=()=>{awake=performance.now()+60;req()};
 
 /* ---------- Эффекты ---------- */
-const T=()=>performance.now();
+const T=()=>performance.now(),STAR=new Path2D(star);let almost=[];
+const quiet=()=>calm||P.still,jolt=(n,z=0)=>{if(quiet())return;shake=Math.min(20,Math.max(shake,n));punch=Math.max(punch,z)};
 const pop=(q,k,dl)=>{const x=bx+q%N*c,y=by+(q/N|0)*c,t=T()+dl;fx.push({k:'die',c:k,x,y,t0:t,d:260});
-  for(let i=calm?1:6;i--;)fx.push({k:'p',c:k,sh:['a','l','d'][rnd(3)],x:x+c/2,y:y+c/2,vx:(Math.random()-.5)*380,vy:-Math.random()*340-40,z:c*(.12+Math.random()*.17),r:Math.random()*6,t0:t+60,d:520+rnd(300)})};
+  for(let i=calm?1:7;i--;)fx.push({k:'p',c:k,sh:['a','l','d'][rnd(3)],x:x+c/2,y:y+c/2,vx:(Math.random()-.5)*380,vy:-Math.random()*340-40,z:c*(.12+Math.random()*.17),r:Math.random()*6,t0:t+60,d:520+rnd(300)})};
 const say=(s,x,y,z,co,dl=0,d=1000)=>fx.push({k:'txt',s,x,y,z,co,t0:T()+dl,d});
 const eat=(cells,after)=>{/* cells: [индекс, цвет] */
   let sx=0,sy=0;cells.forEach(([q])=>{sx+=q%N;sy+=q/N|0});const n=cells.length,t=T()+120;
@@ -306,84 +386,155 @@ const eat=(cells,after)=>{/* cells: [индекс, цвет] */
   cells.forEach(([q,k],i)=>fx.push({k:'fly',c:k,x:bx+q%N*c,y:by+(q/N|0)*c,t0:t+i*14,d:520}));
   const p=$('pet');setTimeout(()=>{p.classList.add('eat');sfx.lick()},120);
   setTimeout(()=>{p.classList.remove('eat','yum');void p.offsetWidth;p.classList.add('yum');sfx.gulp();after?.()},660+n*14)};
+const party=(n=90)=>{for(let i=calm?12:n;i--;)fx.push({k:'p',c:0,co:COL[rnd(5)].a,x:Math.random()*W,y:-20-Math.random()*H*.3,vx:(Math.random()-.5)*160,vy:120+Math.random()*160,g:120,z:c*(.16+Math.random()*.2),r:Math.random()*6,t0:T()+Math.random()*500,d:1900+rnd(900)});kick()};
+const ring=(x,y,z,co,dl=0)=>fx.push({k:'ring',x,y,z,co,t0:T()+dl,d:420});
+const coins=(x,y,n)=>{if(S.mode==='day')return;const r=$('score').getBoundingClientRect();for(let i=calm?1:Math.min(n,9);i--;)fx.push({k:'coin',x:x+(Math.random()-.5)*c*2,y:y+(Math.random()-.5)*c*2,tx:r.left+r.width/2,ty:r.top+r.height/2,w:(Math.random()-.5)*c*3,t0:T()+240+i*45,d:520,end:i?undefined:()=>bounce('score')})};
+const bounce=id=>calm||$(id).animate([{transform:'scale(1)'},{transform:'scale(1.28)'},{transform:'scale(.94)'},{transform:'scale(1)'}],{duration:320});
+const act=(cl,ms)=>{const p=$('pet');p.classList.remove('hop','wow','tick');void p.offsetWidth;p.classList.add(cl);setTimeout(()=>p.classList.remove(cl),ms)};
+/* если собран весь ряд, кроме одной клетки, она подсвечена */
+const scan=()=>{almost=[];for(let i=0;i<N;i++)for(const l of[[...Array(N)].map((_,j)=>i*N+j),[...Array(N)].map((_,j)=>j*N+i)]){const e=l.filter(q=>S.b[q]<0);if(e.length===1)almost.push(e[0])}};
+const need=()=>BELLY+BELLY_UP*(S.tongues||0);
 let tipT;const tip=(s,ms=4200)=>{clearTimeout(tipT);$('tip').textContent=s;$('tip').hidden=false;if(ms)tipT=setTimeout(()=>$('tip').hidden=true,ms)};
 const once=(k,s)=>{if(!P.tips[k]){P.tips[k]=1;tip(s,5500)}};
 
 /* ---------- Панели состояния ---------- */
 const icon=k=>`<svg viewBox="0 0 100 100"><path d="${COL[k].m}" fill="${COL[k].a}"/>${k===4?'<circle cx="50" cy="50" r="11" fill="#ffd84a"/>':''}</svg>`;
+const clock=()=>{const n=Math.max(0,Math.ceil(S.left/1e3));return(n/60|0)+':'+String(n%60).padStart(2,'0')};
 const paint=()=>{const s=$('pet').querySelector('.cham');s.style.cssText=vars(S.wish);const w=$('wish');if(w.dataset.k!=S.wish){w.dataset.k=S.wish;w.innerHTML=icon(S.wish);w.classList.remove('pop');void w.offsetWidth;w.classList.add('pop')}
-  $('lick').style.setProperty('--p',S.ch>=MAXCH?100:S.belly/BELLY*100);const b=$('lick').querySelector('b');b.hidden=!S.ch;b.textContent=S.ch;$('lick').classList.toggle('on',S.ch>0);
-  $('best').textContent=S.rec?'Рекорд '+P.best:'';let sky=0;SKY.forEach((v,i)=>S.score>=v&&(sky=i));document.documentElement.dataset.sky=sky;
+  scan();
+  $('lick').style.setProperty('--p',S.ch>=MAXCH?100:S.belly/need()*100);const b=$('lick').querySelector('b');b.hidden=!S.ch;b.textContent=S.ch;$('lick').classList.toggle('on',S.ch>0);
+  const G=S.goal,B=$('best');B.className=S.mode==='race'?'hot':'';
+  if(G){$('score').textContent=Math.min(G.have,G.n)+'/'+G.n;B.textContent=GOAL[G.t][1]}else B.textContent=S.mode==='race'?clock():S.mode==='calm'?'':S.rec?'Рекорд '+P.best:'';let sky=0;SKY.forEach((v,i)=>S.score>=v&&(sky=i));if(S.mode==='day')sky=S.b.length&&S.seed?new Date().getDate()%4:0;document.documentElement.dataset.sky=sky;
   $('wav').style.display=P.mute?'none':'';$('bSnd').setAttribute('aria-pressed',!P.mute);
-  $('pet').classList.toggle('sad',S.over||S.b.filter(v=>v>=0).length>42)};
+  $('pet').classList.toggle('sad',S.over&&!(S.goal?.have>=S.goal?.n)||S.b.filter(v=>v>=0).length>42)};
 const dress=()=>{$('pet').innerHTML=cham(P.skin,S.wish);$('cpet').innerHTML='<div class="branch"></div>'+cham(P.skin,S.wish);paint()};
 
 /* ---------- Ход ---------- */
-const gain=n=>{S.score+=n;if(S.score>P.best){if(S.rec&&!S.recSaid){S.recSaid=true;setTimeout(()=>{say('Новый рекорд!',W/2,by+c*1.400,c*.95,'#ffd84a',0,1600);sfx.win();kick()},1100)}P.best=S.score}};
-const feed=n=>{const was=P.eaten;P.eaten+=n;const i=SKINS.findIndex(s=>s[1]>was&&s[1]<=P.eaten);
-  if(i>0){P.skin=i;setTimeout(()=>{dress();sfx.win();tip('Новый хамелеон: '+SKINS[i][0]+'!')},900)}
-  if(S.ch<MAXCH){S.belly+=n;if(S.belly>=BELLY){S.belly-=BELLY;S.ch++;setTimeout(()=>once('lick','Язык готов! Нажми на него и выбери цвет — хамелеон съест его весь'),900)}if(S.ch>=MAXCH)S.belly=0}};
+const skyOf=v=>SKY.filter(x=>v>=x).length-1;
+const gain=n=>{const was=S.score;S.score+=n;const r=S;
+  if(S.mode!=='day'&&skyOf(S.score)>skyOf(was))setTimeout(()=>{if(S!==r)return;say(WORLD[skyOf(S.score)]+'!',W/2,by+c*2.200,c*1.100,'#ffe28a',0,1500);party(60);sfx.win()},900);
+  const k=S.mode==='classic'?'best':S.mode==='race'?'race':'';
+  if(k&&S.score>P[k]){if(S.rec&&!S.recSaid){S.recSaid=true;setTimeout(()=>{if(S!==r)return;say('Новый рекорд!',W/2,by+c*1.200,c*.95,'#ffd84a',0,1600);party();sfx.win()},1300)}P[k]=S.score}};
+const unlock=(i,dl)=>{P.skin=i;setTimeout(()=>{dress();sfx.win();party(70);act('wow',900);tip('Новый хамелеон: '+SKINS[i][0]+'!')},dl)};
+const feed=n=>{const was=P.eaten;P.eaten+=n;const i=SKINS.findIndex(s=>!s[4]&&s[1]>was&&s[1]<=P.eaten);
+  if(i>0)unlock(i,900);
+  if(S.ch<MAXCH){S.belly+=n;if(S.belly>=need()){S.belly=0;S.tongues=(S.tongues||0)+1;S.ch++;setTimeout(()=>once('lick','Язык готов! Нажми на него и выбери цвет — хамелеон съест его весь'),900)}if(S.ch>=MAXCH)S.belly=0}};
 const newWish=()=>{const have=[0,1,2,3,4].filter(k=>k!==S.wish&&S.b.includes(k)),o=have.length?have:[0,1,2,3,4].filter(k=>k!==S.wish);S.wish=o[rnd(o.length)]};
-const place=(i,x,y)=>{const t=S.tray[i],s=SH[t.s];S.b=put(S.b,s,x,y,t.c);S.tray[i]=null;S.moves++;P.tips.drag=1;s.cells.forEach(([p,q])=>born[(y+q)*N+x+p]=T());sfx.put();buzz(8);gain(s.cells.length);
-  const L=lines(S.b);
-  if(L.length){const set=[...new Set(L.flat())],old=S.b,pure=L.filter(l=>l.every(q=>old[q]===old[l[0]])).map(l=>old[l[0]]);
-    S.combo++;S.dry=0;S.b=wipe(S.b,L);
-    const food=set.filter(q=>old[q]===S.wish).map(q=>[q,old[q]]),ids=new Set(food.map(f=>f[0]));
-    pure.forEach(k=>S.b.forEach((v,q)=>{if(v===k){S.b[q]=-1;set.push(q);if(!ids.has(q)){ids.add(q);food.push([q,k])}}}));
-    set.forEach(q=>{if(!ids.has(q))pop(q,old[q],(Math.abs(q%N-x)+Math.abs((q/N|0)-y))*22)});
-    let pts=L.length*(L.length+1)*5*S.combo+food.length*3+pure.length*50;const clean=S.b.every(v=>v<0);if(clean)pts+=200;gain(pts);
-    const px=Math.min(bx+c*6.200,Math.max(bx+c*1.800,bx+(x+s.w/2)*c)),py=Math.max(by+c*1.600,by+(y+s.h/2)*c),n=L.length;
-    fx=fx.filter(f=>f.k!=='txt');say('+'+pts,px,py,c*.8,'#ffd84a',120);
-    const word=clean?'Чистое поле!':pure.length?'Чистый цвет!':n>=4?'Хамелям!!!':n===3?'Объедение!':n===2?'Вкусно!':S.combo>2?'Комбо ×'+S.combo:'';
-    if(word)say(word,W/2,py-c*1.300<by+c?py+c*1.500:py-c*1.300,c*(n>2||clean||pure.length?1.300:1),'#fff',60,1200);
-    if(word&&S.combo>2&&!word.startsWith('Комбо'))say('Комбо ×'+S.combo,W/2,by+c*7,c*.7,'#ff9db5',250,1200);
-    if(!calm)shake=Math.min(16,3+n*3+S.combo);sfx.line(n,S.combo-1);buzz(n>1?[20,30,40]:20);
-    if(food.length){newWish();feed(food.length);eat(food,paint);once('food','Блоки его цвета хамелеон съедает. Цвет каждый раз новый!')}
-  }else if(++S.dry>=DRY)S.combo=0;
-  refill();save();if(!L.length||fx.every(f=>f.k!=='tongue'))paint();check();kick()};
-const refill=()=>{if(S.tray.every(t=>!t)){S.tray=deal(S.b,S.score,S.wish).map(t=>({...t,t0:T()+120}))}};
-const lickColour=k=>{const cells=S.b.map((v,q)=>[q,v]).filter(e=>e[1]===k);if(!cells.length)return;S.ch--;cells.forEach(([q])=>S.b[q]=-1);aim=null;$('lick').classList.remove('aim');$('tip').hidden=true;
-  gain(cells.length*5);say('+'+cells.length*5,W/2,by+c*4,c*1.200,'#ffd84a',300);if(S.b.every(v=>v<0))gain(200);eat(cells,paint);buzz(30);save();check()};
-const check=()=>{if(S.over||!stuck())return;if(S.ch>0){setTimeout(()=>!S.over&&stuck()&&tip('Места нет! Спасай поле языком',0),700);return}
-  S.over=true;save();setTimeout(()=>{sfx.over();greyAt=T();paint();kick();setTimeout(ended,1150)},650)};
+const clear=q=>{S.b[q]=-1;S.sp[q]=0};
+/* светлячки на исчезнувших клетках летят к хамелеону */
+const freeBugs=hit=>{const got=S.bugs.filter(e=>hit.has(e.q));if(!got.length)return 0;S.bugs=S.bugs.filter(e=>!hit.has(e.q));
+  got.forEach(({q},i)=>fx.push({k:'bug',x:bx+(q%N+.5)*c,y:by+((q/N|0)+.5)*c,t0:T()+i*90,d:900,end:()=>{act('hop',500);sfx.bug()}}));
+  if(S.mode!=='day'){gain(got.length*30);feed(got.length*3)}return got.length};
+const goal=(t,n)=>{const G=S.goal;if(!G||G.t!==t||!n)return;G.have+=n;setTimeout(()=>bounce('score'),350)};
+const place=(i,x,y)=>{const t=S.tray[i],s=SH[t.s],cx=bx+(x+s.w/2)*c,cy=by+(y+s.h/2)*c;
+  /* «Идеально»: фигура вошла в дырку точь-в-точь */
+  const own=new Set(s.cells.map(([p,q])=>(y+q)*N+x+p));let tight=S.moves>3,walls=0;
+  own.forEach(q=>[[1,0],[-1,0],[0,1],[0,-1]].forEach(([p,o])=>{const X=q%N+p,Y=(q/N|0)+o;if(X<0||Y<0||X>=N||Y>=N)walls++;else if(!own.has(Y*N+X)&&S.b[Y*N+X]<0)tight=false}));
+  S.b=put(S.b,s,x,y,t.c);if(t.x){const[p,q]=s.cells[t.xn];S.sp[(y+q)*N+x+p]=t.x}
+  S.tray[i]=null;S.moves++;P.tips.drag=1;own.forEach(q=>born[q]=T());sfx.put();buzz(8);gain(s.cells.length);jolt(2.500);
+  if(!calm)for(let k=6;k--;)fx.push({k:'p',c:t.c,sh:'l',x:cx+(Math.random()-.5)*s.w*c,y:cy+s.h*c/2,vx:(Math.random()-.5)*220,vy:-60-Math.random()*90,z:c*.12,r:0,t0:T(),d:340});
+  const L=lines(S.b),fever=S.fever>0;if(fever)S.fever--;
+  if(L.length){const old=S.b.slice(),osp=S.sp.slice(),hit=new Set(L.flat()),eatK=new Set;
+    L.forEach(l=>{const k=l.filter(q=>osp[q]!==2).map(q=>old[q]);if(k.length&&k.every(v=>v===k[0]))eatK.add(k[0])});
+    old.forEach((v,q)=>eatK.has(v)&&hit.add(q));
+    let booms=0;for(const q of hit)if(osp[q]===1){const X=q%N,Y=q/N|0,dl=140+booms++*110;for(let a=-1;a<2;a++)for(let o=-1;o<2;o++){const u=(Y+o)*N+X+a;if(X+a>=0&&Y+o>=0&&X+a<N&&Y+o<N&&old[u]>=0)hit.add(u)}
+      ring(bx+(X+.5)*c,by+(Y+.5)*c,c*2.300,'#ffd84a',dl);ring(bx+(X+.5)*c,by+(Y+.5)*c,c*1.700,'#ff5d2e',dl+60);setTimeout(()=>{sfx.boom();jolt(14,.05)},dl)}
+    S.combo++;S.dry=0;hit.forEach(clear);
+    const food=[...hit].filter(q=>fever||old[q]===S.wish||osp[q]===2||eatK.has(old[q])).map(q=>[q,vis(old[q],osp[q])]),ids=new Set(food.map(f=>f[0]));
+    hit.forEach(q=>{if(!ids.has(q))pop(q,vis(old[q],osp[q]),(Math.abs(q%N-x)+Math.abs((q/N|0)-y))*22)});
+    L.forEach(l=>{const v=l[1]-l[0]===N;fx.push({k:'beam',v,i:v?l[0]%N:l[0]/N|0,o:v?y+s.h/2:x+s.w/2,t0:T(),d:330})});
+    const bugs=freeBugs(hit),pure=eatK.size,n=L.length;
+    goal('lines',n);goal('food',food.length);goal('bugs',bugs);if(S.mode==='race')S.left=Math.min(RACE*1e3,S.left+n*2e3);
+    let pts=n*(n+1)*5*S.combo+food.length*3+pure*50+booms*20;const clean=S.b.every(v=>v<0);if(clean)pts+=200;gain(pts);
+    const px=Math.min(bx+c*6.200,Math.max(bx+c*1.800,cx)),py=Math.max(by+c*1.600,cy);
+    fx=fx.filter(f=>f.k!=='txt');say('+'+pts,px,py,c*.8,'#ffd84a',120);coins(px,py,2+n*2);ring(cx,cy,c*(2+n),'#fff');
+    const hot=S.combo%FEVER===0;if(hot){S.fever=3;setTimeout(sfx.fever,250);act('wow',900);setTimeout(()=>once('fever','Радуга! Три хода хамелеон ест все цвета подряд'),900)}
+    const word=hot?'РАДУГА!':clean?'Чистое поле!':pure?'Чистый цвет!':booms?'Бабах!':n>=4?'Хамелям!!!':n===3?'Объедение!':n===2?'Вкусно!':'';
+    if(word)say(word,W/2,py-c*1.300<by+c?py+c*1.500:py-c*1.300,c*(n>2||clean||pure||hot?1.300:1),hot?'#ff9db5':'#fff',60,1200);
+    if(clean||n>=3||pure)party(clean?110:50);
+    jolt(5+n*3+Math.min(S.combo,5),.018+n*.012);sfx.line(n,S.combo-1);buzz(n>1?[20,30,40]:20);
+    if(food.length){const own0=S.wish;newWish();feed(food.filter(([q])=>old[q]===own0||osp[q]===2).length);eat(food,paint);once('food','Блоки его цвета хамелеон съедает. Цвет каждый раз новый!')}else act('hop',500);
+  }else{if(++S.dry>=DRY)S.combo=0;if(tight&&walls<s.cells.length*2){gain(10);say('Идеально! +10',cx,cy,c*.62,'#b8ffb0',60,900);ring(cx,cy,c*2,'#b8ffb0');sfx.hint()}}
+  /* светлячок-гость улетает, если его не поймать */
+  if(S.mode!=='day')S.bugs=S.bugs.filter(e=>--e.n>0);
+  refill();save();if(!L.length||fx.every(f=>f.k!=='tongue'))paint();else{scan();if(S.goal)paint()}check();kick()};
+const refill=()=>{if(S.tray.some(t=>t))return;seeded=S.mode==='day'?S:null;S.tray=deal(S.b,S.mode==='day'?600:S.mode==='calm'?0:S.score,S.wish).map(t=>({...t,t0:T()+120}));
+  /* иногда в фигуре прячется бомба или радужный блок */
+  if(S.moves>=BOMB_AT&&R()<GIFT*(S.goal?1:1-Math.min(1,S.score/2500)*.6)){const t=S.tray[R()*3|0];t.x=S.moves>=RAIN_AT&&R()<.45?2:1;t.xn=R()*SH[t.s].cells.length|0;setTimeout(()=>t.x===1?once('bomb','Бомба! Когда её ряд исчезнет, взорвётся всё вокруг'):once('rain','Радужный блок подходит к любому цвету'),600)}
+  if(S.mode!=='day'&&S.moves>=12&&!S.bugs.length&&R()<.4){const o=S.b.map((v,q)=>v>=0?q:-1).filter(q=>q>=0);if(o.length){S.bugs=[{q:o[R()*o.length|0],n:7}];setTimeout(()=>once('bug','Светлячок! Собери ряд под ним, пока не улетел'),600)}}
+  seeded=null};
+const slurp=k=>{const cells=S.b.map((v,q)=>[q,vis(v,S.sp[q]),v]).filter(e=>e[2]===k);if(!cells.length)return 0;const hit=new Set(cells.map(e=>e[0]));hit.forEach(clear);goal('bugs',freeBugs(hit));eat(cells,paint);jolt(9,.03);return cells.length};
+const common=()=>[0,1,2,3,4].map(k=>[S.b.filter(v=>v===k).length,k]).sort((a,b)=>b[0]-a[0])[0][1];
+const lickColour=k=>{const n=slurp(k);if(!n)return;S.ch--;aim=null;$('lick').classList.remove('aim');$('tip').hidden=true;
+  gain(n*5);say('+'+n*5,W/2,by+c*4,c*1.200,'#ffd84a',300);if(S.b.every(v=>v<0))gain(200);buzz(30);scan();save();check()};
+const check=()=>{if(S.over)return;const r=S;
+  if(S.goal&&S.goal.have>=S.goal.n){S.over=true;P.days[S.day]=1;save();const i=SKINS.findIndex((s,i)=>s[4]&&s[1]===nDays()&&has(i));setTimeout(()=>{if(S!==r)return;party(140);sfx.win();act('wow',900);say('Задание выполнено!',W/2,by+c*4,c*.95,'#ffd84a',0,1700)},800);if(i>0&&!P['got'+i]){P['got'+i]=1;P.skin=i;S.gift=i}setTimeout(()=>{if(S===r){dress();ended()}},2600);return}
+  if(!stuck())return;
+  if(S.mode==='calm'||S.mode==='race'){setTimeout(()=>{if(S!==r||S.over||!stuck())return;for(let i=5;i--&&stuck();)slurp(common());say('Ам!',W/2,by+c*4,c*1.500,'#fff',0,900);scan();save();kick()},650);return}
+  if(S.ch>0){setTimeout(()=>S===r&&!S.over&&stuck()&&tip('Места нет! Спасай поле языком',0),700);return}
+  finish()};
+const finish=()=>{const r=S;S.over=true;drag=null;save();setTimeout(()=>{if(S!==r)return;sfx.over();greyAt=T();paint();kick();setTimeout(()=>S===r&&ended(),1150)},650)};
+/* время в гонке идёт после первого хода и стоит, когда открыто меню */
+let lastT=Date.now();setInterval(()=>{const d=Date.now()-lastT;lastT=Date.now();if(!S||S.mode!=='race'||S.over||!S.moves||document.hidden||document.querySelector('.panel:not([hidden])'))return;const a=Math.ceil(S.left/1e3);S.left-=Math.min(d,400);const b=Math.ceil(S.left/1e3);
+  if(a!==b||b!==+$('best').dataset.s){$('best').dataset.s=b;$('best').textContent=clock();$('best').classList.toggle('end',b<=10);if(b<=10&&b>0&&a!==b){sfx.tick();bounce('best')}}if(S.left<=0){say('Время!',W/2,by+c*4,c*1.300,'#fff');finish()}},100);
 const started=Date.now();
-const ended=()=>{if(!S.over)return;const nx=SKINS.find(s=>s[1]>P.eaten),pv=[...SKINS].reverse().find(s=>s[1]<=P.eaten),rec=S.score>S.rec;
-  $('opet').innerHTML=cham(P.skin,S.wish);$('ohead').textContent=rec?'Новый рекорд!':'Поле заполнено';$('final').textContent=S.score;
-  const left=P.best-S.score,min=Math.round((Date.now()-started)/6e4);
-  $('omsg').textContent=min>=25?`Играем уже ${min} мин. Хамелеон зевает — самое время размяться`:rec?(S.rec?'Прошлый был '+S.rec:'Теперь есть что побить'):left?`До рекорда не хватило ${left}`:'Ровно как рекорд!';
-  $('obar').style.width='0';$('onext').textContent=nx?`До хамелеона «${nx[0]}» осталось съесть ${nx[1]-P.eaten}`:'Все хамелеоны собраны!';
-  $('over').hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>$('obar').style.width=(nx?(P.eaten-pv[1])/(nx[1]-pv[1])*100:100)+'%'));if(rec)sfx.win();$('again').focus({preventScroll:true})};
-const restart=()=>{fresh();shown=0;$('score').textContent=0;greyAt=0;fx=[];aim=null;drag=null;$('tip').hidden=true;$('lick').classList.remove('aim');S.tray.forEach(t=>t.t0=T());$('over').hidden=$('cover').hidden=true;paint();kick()};
+const ended=()=>{if(!S.over)return;$('tip').hidden=true;const G=S.goal,win=G&&G.have>=G.n,d=!!G,nx=nextOf(d),val=d?nDays():P.eaten,pv=[...SKINS].reverse().find((s,i)=>!!s[4]===d&&has(SKINS.length-1-i))||['',0],rec=!d&&S.mode==='classic'||S.mode==='race'?S.score>S.rec:false;
+  $('opet').innerHTML=cham(P.skin,S.wish);$('ohead').textContent=win?'Задание выполнено!':d?'Почти получилось':rec?'Новый рекорд!':S.mode==='race'?'Время вышло':'Поле заполнено';$('final').textContent=d?Math.min(G.have,G.n)+'/'+G.n:S.score;
+  const left=P[S.mode==='race'?'race':'best']-S.score,min=Math.round((Date.now()-started)/6e4);
+  $('omsg').textContent=min>=25?`Играем уже ${min} мин. Хамелеон зевает — самое время размяться`:win?(S.gift?`Новый хамелеон: ${SKINS[S.gift][0]}!`:'Завтра будет новая картинка'):d?'Попыток сколько угодно':rec?(S.rec?'Прошлый был '+S.rec:'Теперь есть что побить'):left?`До рекорда не хватило ${left}`:'Ровно как рекорд!';
+  $('obar').style.width='0';$('onext').textContent=!nx?'Все хамелеоны собраны!':d?`До хамелеона «${nx[0]}» осталось заданий: ${nx[1]-val}`:`До хамелеона «${nx[0]}» осталось съесть ${nx[1]-val}`;
+  $('again').textContent=win?'Играть дальше':'Ещё раз';
+  $('over').hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>$('obar').style.width=(nx?(val-pv[1])/(nx[1]-pv[1])*100:100)+'%'));if(rec)sfx.win();$('again').focus({preventScroll:true})};
+const enter=()=>{shown=S.score;if(!S.goal)$('score').textContent=shown;greyAt=0;fx=[];aim=null;drag=null;$('tip').hidden=true;$('lick').classList.remove('aim');S.tray.forEach(t=>t&&(t.t0=T()));document.querySelectorAll('.panel').forEach(p=>p.hidden=true);dress();kick()};
+const restart=mode=>{fresh(mode);enter();if(mode==='day')tip(GOAL[S.goal.t][0]+': '+S.goal.n);if(mode==='race')once('race','90 секунд! Каждый ряд добавляет 2 секунды');if(mode==='calm')once('calm','Здесь нельзя проиграть: нет места — хамелеон сам всё съест')};
+/* у каждого режима своя незаконченная партия */
+const valid=r=>r?.b?.length===64&&r.tray?.length===3&&!r.over;
+const fix=r=>{r.mode??='classic';r.sp??=Array(64).fill(0);r.bugs??=[];r.fever??=0;r.tray.forEach(t=>t&&(t.t0=0));return r};
+const go=mode=>{if(S.mode===mode&&!S.over&&(mode!=='day'||S.day===key())){enter();check();return}if(!S.over)save();const r=mode==='race'?null:load(slot(mode));if(valid(r)&&(mode!=='day'||r.day===key())){S=fix(r);enter();check()}else restart(mode)};
 
 /* ---------- Управление ---------- */
 const look=(x,y)=>document.querySelectorAll('#pet .pup,#cpet .pup').forEach(p=>{const r=p.ownerSVGElement.getBoundingClientRect();if(!r.width)return;const dx=x-(r.left+r.width*.775),dy=y-(r.top+r.height*.373),d=Math.hypot(dx,dy)||1,m=Math.min(6,d/12);p.setAttribute('transform',`translate(${dx/d*m} ${dy/d*m})`)});
-const snap=()=>{const s=SH[drag.t.s],fx=(drag.x-bx)/c,fy=(drag.y-by)/c;let best=null,bd=.85;for(let y=Math.floor(fy);y<=Math.floor(fy)+1;y++)for(let x=Math.floor(fx);x<=Math.floor(fx)+1;x++){const d=Math.hypot(x-fx,y-fy);if(d<bd&&fits(S.b,s,x,y)){bd=d;best={x,y}}}drag.at=best};
+const snap=()=>{const s=SH[drag.t.s],fx=(drag.x-bx)/c,fy=(drag.y-by)/c;let best=null,bd=.85;for(let y=Math.floor(fy);y<=Math.floor(fy)+1;y++)for(let x=Math.floor(fx);x<=Math.floor(fx)+1;x++){const d=Math.hypot(x-fx,y-fy);if(d<bd&&fits(S.b,s,x,y)){bd=d;best={x,y}}}
+  /* предвкушение: звук, когда фигура нависла над готовым рядом */
+  const h=best&&lines(put(S.b,s,best.x,best.y,0)).length?best.x+','+best.y:'';if(h&&h!==drag.h){sfx.hint();buzz(6)}drag.h=h;drag.at=best};
 const moveTo=e=>{const s=SH[drag.t.s];drag.x=e.clientX-s.w*c/2;drag.y=e.clientY-s.h*c/2-(e.pointerType==='mouse'?0:c*(1.200+s.h/2));snap();look(drag.x+s.w*c/2,drag.y+s.h*c/2);kick()};
 const cellAt=e=>{const x=Math.floor((e.clientX-bx)/c),y=Math.floor((e.clientY-by)/c);return x>=0&&y>=0&&x<N&&y<N?y*N+x:-1};
 cv.addEventListener('pointerdown',e=>{if(S.over||drag||e.button)return;
-  if(aim){const q=cellAt(e);if(q>=0&&S.b[q]>=0)lickColour(S.b[q]);else setAim(false);return}
+  if(aim){const q=cellAt(e);if(q>=0&&S.b[q]>=0)lickColour(S.sp[q]===2?common():S.b[q]);else setAim(false);return}
+  {const p=$('pet').getBoundingClientRect();if(e.clientX>p.left&&e.clientX<p.right&&e.clientY>p.top&&e.clientY<p.bottom)return tickle()}
   if(land?e.clientX<bx+c*8+12||e.clientX>bx+c*13:e.clientY<ty-12||e.clientY>ty+c*3.600)return;const i=Math.floor((land?e.clientY-by:e.clientX-bx)/(c*8/3)),t=S.tray[i];if(!t)return;
   drag={i,t,id:e.pointerId};try{cv.setPointerCapture(e.pointerId)}catch{}sfx.pick();moveTo(e)});
 addEventListener('pointermove',e=>{if(drag){if(!drag.key&&e.pointerId===drag.id)moveTo(e)}else{look(e.clientX,e.clientY);if(aim){const q=cellAt(e),k=q>=0?S.b[q]:-1;aim.c=k>=0?k:null}}});
 const drop=e=>{if(!drag||drag.key||e.pointerId!==drag.id)return;const d=drag;drag=null;if(e.type==='pointerup'&&d.at)place(d.i,d.at.x,d.at.y);else{sfx.no();S.tray[d.i].t0=T()-120}kick()};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+/* хамелеона можно щекотать */
+let tk=0;const tickle=()=>{tk++;sfx.giggle();buzz(10);const m=mouth();if(tk%6===0){act('wow',900);say('Апчхи!',W/2,by+c*1.300,c,'#fff');jolt(8);for(let i=calm?3:26;i--;)fx.push({k:'p',c:0,co:COL[rnd(5)].a,x:m.x,y:m.y,vx:120+Math.random()*420,vy:-Math.random()*320,z:c*.2,r:0,t0:T(),d:900})}else act(tk%2?'tick':'hop',500);
+  const s=$('pet').querySelector('.cham');s.style.cssText=vars(rnd(5));setTimeout(()=>s.isConnected&&(s.style.cssText=vars(S.wish)),700);kick()};
+/* во время радуги хамелеон переливается */
+let fk=0;setInterval(()=>{if(S?.fever&&!document.hidden){const s=$('pet').querySelector('.cham');if(s)s.style.cssText=vars(fk++%5)}},420);
 const setAim=on=>{aim=on?{c:null}:null;$('lick').classList.toggle('aim',on);if(on)tip('Нажми на блок: хамелеон съест весь этот цвет',0);else{$('tip').hidden=true;check()}kick()};
-$('lick').onclick=()=>{if(S.over)return;if(aim)return setAim(false);if(S.ch>0)setAim(true);else tip(`Накорми хамелеона: ещё ${BELLY-S.belly}, и язык готов`,2600)};
+$('lick').onclick=()=>{if(S.over)return;if(aim)return setAim(false);if(S.ch>0)setAim(true);else tip(`Накорми хамелеона: ещё ${need()-S.belly}, и язык готов`,2600)};
 /* клавиатура: 1–3 взять, стрелки, Enter поставить, Esc отменить */
-addEventListener('keydown',e=>{if(!$('cover').hidden||!$('over').hidden||!$('zoo').hidden||S.over)return;const i='123'.indexOf(e.key);
+addEventListener('keydown',e=>{if(document.querySelector('.panel:not([hidden])')||S.over)return;const i='123'.indexOf(e.key);
   if(i>=0&&S.tray[i]&&!(drag&&!drag.key)){drag={i,t:S.tray[i],key:1,gx:3,gy:3};sfx.pick()}
   else if(drag?.key){const s=SH[drag.t.s],m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
     if(m){drag.gx+=m[0];drag.gy+=m[1]}else if(e.key==='Enter'){if(drag.at){const d=drag;drag=null;place(d.i,d.at.x,d.at.y)}else sfx.no();e.preventDefault();return}else if(e.key==='Escape'){drag=null;kick();return}else return;e.preventDefault()}
   else{if(e.key==='Escape'&&aim)setAim(false);return}
   document.activeElement?.blur?.();const s=SH[drag.t.s];drag.gx=Math.max(0,Math.min(N-s.w,drag.gx));drag.gy=Math.max(0,Math.min(N-s.h,drag.gy));drag.x=bx+drag.gx*c;drag.y=by+drag.gy*c;drag.at=fits(S.b,s,drag.gx,drag.gy)?{x:drag.gx,y:drag.gy}:null;kick()});
 
-const zoo=()=>{const nx=SKINS.find(s=>s[1]>P.eaten);$('zinfo').textContent=`Съедено блоков: ${P.eaten}`+(nx?`. Следующий откроется на ${nx[1]}`:'');
-  $('grid').innerHTML=SKINS.map((s,i)=>`<button data-i="${i}" class="${P.eaten<s[1]?'no':i===P.skin?'me':''}" ${P.eaten<s[1]?'aria-disabled="true"':''}>${cham(i,i%5)}${s[0]}<small>${P.eaten<s[1]?'Съесть '+s[1]:i===P.skin?'Выбран':'Выбрать'}</small></button>`).join('');if($('zoo').hidden){$('zoo').hidden=false;$('zoo').scrollTop=0}};
+const zoo=()=>{const nx=nextOf(false);$('zinfo').textContent=`Съедено блоков: ${P.eaten}`+(nx?`. Следующий откроется на ${nx[1]}`:'')+`. Заданий дня: ${nDays()}`;
+  $('grid').innerHTML=SKINS.map((s,i)=>`<button data-i="${i}" class="${!has(i)?'no':i===P.skin?'me':''}" ${has(i)?'':'aria-disabled="true"'}>${cham(i,i%5)}${s[0]}<small>${!has(i)?(s[4]?'Заданий дня: '+s[1]:'Съесть '+s[1]):i===P.skin?'Выбран':'Выбрать'}</small></button>`).join('');if($('zoo').hidden){$('zoo').hidden=false;$('zoo').scrollTop=0}};
 $('grid').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('no'))return;P.skin=+b.dataset.i;save();dress();if(S.over)$('opet').innerHTML=cham(P.skin,S.wish);zoo();sfx.gulp()};
 $('bZoo').onclick=$('zoo0').onclick=$('zoo1').onclick=zoo;$('zback').onclick=()=>$('zoo').hidden=true;
-$('again').onclick=$('again0').onclick=restart;
-$('play').onclick=()=>{if(S.over)return restart();$('cover').hidden=true;S.tray.forEach(t=>t&&(t.t0=T()));kick();check()};
-const home=()=>{if(aim)setAim(false);$('cover').hidden=false;const mid=S.moves>0&&!S.over;$('play').textContent=mid?'Продолжить':'Играть';$('again0').hidden=!mid};
+$('again').onclick=()=>restart(S.goal&&S.goal.have>=S.goal.n?'classic':S.mode);$('again0').onclick=()=>restart('classic');
+$('play').onclick=()=>go('classic');document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>go(b.dataset.mode));
+const home=()=>{if(aim)setAim(false);if(!S.over)save();$('over').hidden=true;$('cover').hidden=false;const r=S.mode==='classic'?S:load(KS),mid=valid(r)&&r.moves>0;$('play').textContent=mid?'Продолжить':'Играть';$('again0').hidden=!mid;
+  const d=daily(key());$('dayPic').innerHTML=pic(d);$('dayGoal').textContent=P.days[d.k]?'Выполнено! Завтра новое':GOAL[d.goal.t][0]+': '+d.goal.n;$('shk').textContent='Тряска: '+(P.still?'выкл':'вкл')};
+$('menu1').onclick=home;$('shk').onclick=()=>{P.still=!P.still;save();home()};
+const dayPanel=()=>{const now=new Date,d=daily(key()),y=now.getFullYear(),m=now.getMonth(),nx=nextOf(true),done=P.days[d.k];$('dDate').textContent=now.toLocaleDateString('ru',{day:'numeric',month:'long'});$('dPic').innerHTML=pic(d);$('dGoal').textContent=GOAL[d.goal.t][0]+': '+d.goal.n;$('dPlay').textContent=done?'Сыграть ещё':'Играть';
+  $('cal').innerHTML='<span class="e"></span>'.repeat((new Date(y,m,1).getDay()+6)%7)+[...Array(new Date(y,m+1,0).getDate())].map((_,i)=>{const k=key(new Date(y,m,i+1));return`<span class="${P.days[k]?'ok':''} ${k===d.k?'now':''}">${i+1}</span>`}).join('');
+  $('dNext').textContent=nx?`Выполнено дней: ${nDays()}. На ${nx[1]}-й откроется ${nx[0]}. Пропуски не сгорают`:`Выполнено дней: ${nDays()}. Все дневные хамелеоны твои!`;$('day').hidden=false;$('day').scrollTop=0};
+$('dayCard').onclick=dayPanel;$('dBack').onclick=()=>$('day').hidden=true;$('dPlay').onclick=()=>go('day');
 $('bHome').onclick=home;
 $('bSnd').onclick=()=>{P.mute=!P.mute;save();paint();sfx.pick()};
 /* на обложке хамелеон меняет цвет */
@@ -396,8 +547,9 @@ $('fr').innerHTML=frond('left:-70px;bottom:-40px','--h2')+frond('right:-70px;bot
 
 /* ---------- Запуск ---------- */
 const hot=window.claude?.hot;
-const start=d=>{Object.assign(P,load(KP)||d?.P||{});P.tips??={};const r=load(KS)||d?.S;
-  if(r?.b?.length===64&&r.tray?.length===3&&!r.over){S=r;S.tray.forEach(t=>t&&(t.t0=0))}else fresh();
+const start=d=>{Object.assign(P,load(KP)||d?.P||{});P.tips??={};P.days??={};const r=load(KS)||(d?.S?.mode==='race'?null:d?.S);
+  if(valid(r))S=fix(r);else fresh();
+  $('air').innerHTML=calm?'':[['#ff86a5',0],['#fff',-7],['#ffd84a',-13]].map(([f,t],i)=>`<div class="fly" style="top:${i*17}vh;animation-delay:${t}s;animation-duration:${19+i*5}s"><svg viewBox="0 0 30 26"><path fill="${f}" d="M15 13C10-2-2 0 1 9 2 14 9 14 15 13 8 15 4 24 10 24 14 24 15 18 15 13 15 18 16 24 20 24 26 24 22 15 15 13 21 14 28 14 29 9 32 0 20-2 15 13Z"/></svg></div>`).join('');
   shown=S.score;$('score').textContent=shown;layout();dress();home();addEventListener('resize',layout);document.fonts?.ready.then(kick)};
 hot?.snapshot?.(()=>({S,P}));
 hot?.ready?hot.ready(start):start(hot?.data);
